@@ -267,6 +267,15 @@ var giveApiSettings = {"root":"https://dropletsoflove.org/wp-json/give-api/v2/",
 			}
 /*# sourceURL=wpforms-modern-full-inline-css */
 </style>
+<style id="ffc-mailto-forms-css">
+.ffc-mailto-form{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:0 auto 16px;text-align:left}
+.ffc-mailto-form label{font-weight:600;font-size:15px}
+.ffc-mailto-form input,.ffc-mailto-form select,.ffc-mailto-form textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px;font-family:inherit;background:#fff;color:#333;box-sizing:border-box}
+.ffc-mailto-form textarea{min-height:120px}
+.ffc-mailto-form button{align-self:flex-start;padding:12px 28px;border:0;border-radius:6px;background:#68bb6c;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.ffc-mailto-form button:hover{background:#4fa354}
+.ffc-mailto-form .ffc-mailto-note{font-size:14px;color:#555}
+</style>
 </head>
 <body class="wp-singular page-template-default page page-id-78 wp-theme-Divi theme-Divi woocommerce-no-js give-divi et_pb_button_helper_class et_fullwidth_secondary_nav et_fixed_nav et_show_nav et_hide_fixed_logo et_secondary_nav_enabled et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_split et_pb_footer_columns3 et_cover_background et_pb_gutter windows et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
 <div id="page-container">
@@ -352,7 +361,7 @@ var giveApiSettings = {"root":"https://dropletsoflove.org/wp-json/give-api/v2/",
 --wpforms-button-size-margin-top: 10px;
 --wpforms-container-shadow-size-box-shadow: none;
 			}
-			</style><div class="wpforms-container wpforms-container-full wpforms-render-modern" id="wpforms-291"><p class="ffc-mailto-cta" style="padding:14px;border:1px solid #ccc;border-radius:6px;font-size:16px;">To get in touch, email us at <a href="mailto:info@dropletsoflove.org">info@dropletsoflove.org</a>.</p></div> <!-- .wpforms-container -->
+			</style><div class="wpforms-container wpforms-container-full wpforms-render-modern" id="wpforms-291"><form class="ffc-mailto-form" data-to="info@dropletsoflove.org" data-subject="Health supplies request"><label for="request-name">Name *</label><input id="request-name" name="request-name" type="text" autocomplete="name" required><label for="request-email">Email *</label><input id="request-email" name="request-email" type="email" autocomplete="email" required><label for="request-item">Please select your product *</label><select id="request-item" name="request-item" required><option value="">Select one</option><option>Wheelchair/silla de ruedas</option><option>Blood Pressure Machine/máquina de presión arterial</option><option>Bandaids/curitas</option><option>Pill Calendar Container/contenedor de calendario de pastillas</option><option>Other (Please specify in the message box)/Otro (Por favor especifique en el cuadro de mensaje)</option></select><label for="request-for">Who are you requesting this for? *</label><select id="request-for" name="request-for" required><option value="">Select one</option><option>Myself</option><option>My family (parents/siblings/spouse)</option><option>Someone from my community</option><option>A friend/partner</option><option>Other (Please specify in the message box)/Otro (Por favor especifique en el cuadro de mensaje)</option></select><label for="request-amount">Amount Requesting *</label><select id="request-amount" name="request-amount" required><option value="">Select one</option><option>1</option><option>2</option><option>3+ (please specify the need for the requested amount in the message below)</option></select><label for="request-message">Message/Additional Comments</label><textarea id="request-message" name="request-message"></textarea><button type="submit">Submit Request</button><p class="ffc-mailto-note">Pressing Submit Request opens your email app with your answers filled in, addressed to <a href="mailto:info@dropletsoflove.org">info@dropletsoflove.org</a>. If nothing opens, email us there directly.</p></form></div> <!-- .wpforms-container -->
 </div>
 </div>
 </div></div><div class="et_pb_bottom_inside_divider et-no-transition"></div></div><div class="et_pb_section_5 et_pb_section et_section_regular et_block_section"><div class="et_pb_row_10 et_pb_row et_pb_gutters3 et_block_row"><div class="et_pb_column_16 et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough"><div class="et_pb_heading_9 et_pb_heading et_pb_module et_flex_module preset--module--divi-heading--c33f07d9-41e0-421a-8799-5799df695cce"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">Simple Steps to Request Supplies</h2></div></div></div></div><div class="et_pb_row_11 et_pb_row et_pb_gutters3 et_block_row"><div class="et_pb_column_17 et_pb_column et_pb_column_1_3 et_block_column et_pb_css_mix_blend_mode_passthrough"><div class="et_pb_heading_10 et_pb_heading et_pb_module et_flex_module ai_ignore_all preset--module--divi-heading--8c21dae4-c59d-4c2b-958c-0e045c7f06d6"><div class="et_pb_heading_container"><h1 class="et_pb_module_header">Step 1</h1></div></div></div><div class="et_pb_column_18 et_pb_column et_pb_column_2_3 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough"><div class="et_pb_text_5 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--2c55a9c4-feed-423b-9edb-ae0b5b365cac"><div class="et_pb_text_inner"><p><span style="color: #ececec;">Step 1: Fill out the online request form with your personal and contact information.</span></p>
@@ -571,5 +580,6 @@ var wpforms_settings = {"val_required":"This field is required.","val_email":"Pl
 <footer class="ffc-attribution-footer" style="background:#1c1c1c;color:#bbbbbb;font-size:13px;text-align:center;padding:18px 10px;line-height:1.7;">
 <p style="margin:0;">&copy; 2026 Droplets of Love. All rights reserved. Supported by <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer" style="color:#ffffff;">Free For Charity</a> &middot; <a href="https://freeforcharity.org/hub/" target="_blank" rel="noopener noreferrer" style="color:#ffffff;">Supported Charity Login</a></p>
 </footer>
+<script src="../wp-content/ffc/mailto-forms.js" defer></script>
 </body>
 </html>
