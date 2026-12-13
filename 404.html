@@ -104,6 +104,9 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 </script>
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min__q=ver=3.7.1.js"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min__q=ver=3.4.1.js"></script>
+<script id="jquery-js-after">
+jqueryParams.length&&jQuery.each(jqueryParams,function(e,r){if("function"==typeof r){jQuery(document).ready(r)}});
+</script>
 
 <script data-wp-strategy="defer" defer="" id="wc-jquery-blockui-js" src="/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min__q=ver=2.7.0-wc.10.9.4.js"></script>
 <script id="wc-add-to-cart-js-extra">
