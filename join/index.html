@@ -270,6 +270,15 @@ var giveApiSettings = {"root":"https://dropletsoflove.org/wp-json/give-api/v2/",
 			}
 /*# sourceURL=wpforms-modern-full-inline-css */
 </style>
+<style id="ffc-mailto-forms-css">
+.ffc-mailto-form{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:0 auto 16px;text-align:left}
+.ffc-mailto-form label{font-weight:600;font-size:15px}
+.ffc-mailto-form input,.ffc-mailto-form select,.ffc-mailto-form textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px;font-family:inherit;background:#fff;color:#333;box-sizing:border-box}
+.ffc-mailto-form textarea{min-height:120px}
+.ffc-mailto-form button{align-self:flex-start;padding:12px 28px;border:0;border-radius:6px;background:#68bb6c;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.ffc-mailto-form button:hover{background:#4fa354}
+.ffc-mailto-form .ffc-mailto-note{font-size:14px;color:#555}
+</style>
 </head>
 <body class="wp-singular page-template-default page page-id-76 wp-theme-Divi theme-Divi woocommerce-no-js give-divi et_pb_button_helper_class et_fullwidth_secondary_nav et_fixed_nav et_show_nav et_hide_fixed_logo et_secondary_nav_enabled et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_split et_pb_footer_columns3 et_cover_background et_pb_gutter windows et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
 <div id="page-container">
@@ -354,7 +363,7 @@ var giveApiSettings = {"root":"https://dropletsoflove.org/wp-json/give-api/v2/",
 --wpforms-button-size-margin-top: 10px;
 --wpforms-container-shadow-size-box-shadow: none;
 			}
-			</style><div class="wpforms-container wpforms-container-full wpforms-render-modern" id="wpforms-315"><p class="ffc-mailto-cta" style="padding:14px;border:1px solid #ccc;border-radius:6px;font-size:16px;">To get in touch, email us at <a href="mailto:info@dropletsoflove.org">info@dropletsoflove.org</a>.</p></div> <!-- .wpforms-container -->
+			</style><div class="wpforms-container wpforms-container-full wpforms-render-modern" id="wpforms-315"><form class="ffc-mailto-form" data-to="info@dropletsoflove.org" data-subject="Join Waitlist"><label for="waitlist-name">Name *</label><input id="waitlist-name" name="waitlist-name" type="text" autocomplete="name" required><label for="waitlist-email">Email *</label><input id="waitlist-email" name="waitlist-email" type="email" autocomplete="email" required><label for="waitlist-phone">Phone Number *</label><input id="waitlist-phone" name="waitlist-phone" type="tel" autocomplete="tel" required><label for="waitlist-service">What service are you interested in? ¿En qué servicio estás interesado? *</label><select id="waitlist-service" name="waitlist-service" required><option value="">Select one</option><option>Medical Assisting</option><option>EMT (Emergency Medical Technician)</option><option>Phlebotomy</option><option>Other (Please specify down in the box below)</option></select><label for="waitlist-note">Add an optional note</label><textarea id="waitlist-note" name="waitlist-note"></textarea><button type="submit">Join Waitlist</button><p class="ffc-mailto-note">Pressing Join Waitlist opens your email app with your answers filled in, addressed to <a href="mailto:info@dropletsoflove.org">info@dropletsoflove.org</a>. If nothing opens, email us there directly.</p></form></div> <!-- .wpforms-container -->
 </div>
 </div>
 </div></div><div class="et_pb_bottom_inside_divider et-no-transition"></div></div><div class="et_pb_section_7 et_pb_section et_section_regular et_block_section"><div class="et_pb_row_9 et_pb_row et_pb_gutters3 et_block_row preset--module--divi-row--048d8e79-b07f-439b-bd57-f41c14f0a56b"><div class="et_pb_column_13 et_pb_column et_pb_column_4_4 et-last-child et_block_column et_pb_css_mix_blend_mode_passthrough"><div class="et_pb_heading_9 et_pb_heading et_pb_module et_flex_module preset--module--divi-heading--c33f07d9-41e0-421a-8799-5799df695cce"><div class="et_pb_heading_container"><h2 class="et_pb_module_header">About Our Program</h2></div></div><div class="et_pb_text_4 et_pb_text et_pb_bg_layout_light et_pb_module et_flex_module preset--module--divi-text--2c55a9c4-feed-423b-9edb-ae0b5b365cac"><div class="et_pb_text_inner"><p><span style="color: rgba(255, 255, 255, 0.56);">We believe that financial barriers should never prevent members of our community from pursuing their education. Thanks to the generosity of donors and the support of partner organizations, we are committed to investing directly in our own community. Our goal is to inspire generations to follow their passions without the burden of financial constraints. We see this as the first step toward creating lasting change and overcoming the systemic barriers that stand in the way of opportunity.</span></p>
@@ -574,5 +583,6 @@ var wpforms_settings = {"val_required":"This field is required.","val_email":"Pl
 <footer class="ffc-attribution-footer" style="background:#1c1c1c;color:#bbbbbb;font-size:13px;text-align:center;padding:18px 10px;line-height:1.7;">
 <p style="margin:0;">&copy; 2026 Droplets of Love. All rights reserved. Supported by <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer" style="color:#ffffff;">Free For Charity</a> &middot; <a href="https://freeforcharity.org/hub/" target="_blank" rel="noopener noreferrer" style="color:#ffffff;">Supported Charity Login</a></p>
 </footer>
+<script src="../wp-content/ffc/mailto-forms.js" defer></script>
 </body>
 </html>
