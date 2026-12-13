@@ -46,6 +46,10 @@ jobs:
           pages_url=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.html_url // ""' 2>/dev/null || echo "")
           file_cname=""
           [ -f public/CNAME ] && file_cname=$(tr -d '[:space:]' < public/CNAME)
+          # Static copies deploy from the repo root and keep their CNAME there.
+          if [ -z "$file_cname" ] && [ ! -d public ] && [ -f CNAME ]; then
+            file_cname=$(tr -d '[:space:]' < CNAME)
+          fi
 
           if [ -n "${{ inputs.url }}" ]; then
             mode="apex"; target="${{ inputs.url }}"
