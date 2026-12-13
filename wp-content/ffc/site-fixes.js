@@ -32,31 +32,34 @@
 
   /* 2. Lazy-load leftovers: data-src / data-srcset / data-bg. Only relative
         (same-site) URLs are resolved; external hosts are never loaded. */
-  function isLocal(url) {
-    if (!url) return false;
-    try {
-      return new URL(url, location.href).origin === location.origin;
-    } catch (e) {
-      return false;
-    }
+  // A relative path made only of plain URL path characters: no scheme, no
+  // host, no quotes or brackets. Anything else is left alone.
+  var SAFE_PATH = /^(?!\/\/)[A-Za-z0-9_\-.\/%~]+$/;
+  function safePath(value) {
+    var v = (value || '').trim();
+    return SAFE_PATH.test(v) ? v.replace(/[^A-Za-z0-9_\-.\/%~]/g, '') : '';
   }
   function resolveLazy() {
     document.querySelectorAll('img[data-src], img[data-srcset], source[data-srcset]').forEach(function (el) {
-      var src = el.getAttribute('data-src');
-      var set = el.getAttribute('data-srcset');
-      if (src && isLocal(src) && (!el.getAttribute('src') || /^data:/.test(el.getAttribute('src')))) {
+      var src = safePath(el.getAttribute('data-src'));
+      var current = el.getAttribute('src');
+      if (src && (!current || /^data:/.test(current))) {
         el.setAttribute('src', src);
       }
-      if (set && set.split(',').every(function (s) { return isLocal(s.trim().split(/\s+/)[0]); })) {
-        el.setAttribute('srcset', set);
-      }
+      var parts = (el.getAttribute('data-srcset') || '').split(',').map(function (item) {
+        var bits = item.trim().split(/\s+/);
+        var path = safePath(bits[0]);
+        var size = /^\d+(?:\.\d+)?[wx]$/.test(bits[1] || '') ? bits[1] : '';
+        return path ? path + (size ? ' ' + size : '') : '';
+      });
+      if (parts.length && parts.every(Boolean)) el.setAttribute('srcset', parts.join(', '));
       el.classList.remove('lazyload');
       el.classList.add('lazyloaded');
     });
     document.querySelectorAll('[data-bg], [data-bg-image]').forEach(function (el) {
-      var url = el.getAttribute('data-bg') || el.getAttribute('data-bg-image');
-      if (url && isLocal(url) && !el.style.backgroundImage) {
-        el.style.backgroundImage = 'url("' + new URL(url, location.href).href + '")';
+      var url = safePath(el.getAttribute('data-bg') || el.getAttribute('data-bg-image'));
+      if (url && !el.style.backgroundImage) {
+        el.style.backgroundImage = 'url("' + url + '")';
       }
     });
   }
