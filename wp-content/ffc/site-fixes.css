@@ -23,7 +23,6 @@ body > #page-container {
 }
 
 /* 2. Header logo (the copy lost the <img>; site-fixes.js puts it back). */
-#main-header .logo_container img.ffc-logo {
   width: auto;
 }
 
@@ -175,3 +174,31 @@ body {
 /* Home: the newsletter form sat outside its bordered card, left-aligned. Put it in a matching card. */
 .et_pb_module:has(> .et_pb_module_inner form[data-subject="Newsletter sign-up"]) { border: 1px solid #ddd; border-top: 0; background: #fff; padding: 8px 24px 24px; margin-top: 0 !important; margin-bottom: 40px !important; }
 .et_pb_module_inner > form[data-subject="Newsletter sign-up"] { max-width: 520px; margin: 0 auto; }
+/* Review 3 (2026-12-13) */
+/* Inline "Coolvetica" words (font never loaded) rendered in a fallback face; match the paragraph. */
+span[style*="Coolvetica"] { font-family: inherit !important; }
+/* Home "Our Initiatives": dark blue headings on navy were hard to read. */
+.page-id-70 .et_pb_text_28, .page-id-70 .et_pb_text_30, .page-id-70 .et_pb_text_32, .page-id-70 .et_pb_text_34,
+.page-id-70 .et_pb_text_28 *, .page-id-70 .et_pb_text_30 *, .page-id-70 .et_pb_text_32 *, .page-id-70 .et_pb_text_34 * { color: #a8d4ef !important; border-color: #a8d4ef !important; }
+/* Home hero on phones: background stopped short and the title overflowed. */
+@media (max-width: 980px) {
+  .page-id-70 .et_pb_section_8 { background-size: cover !important; background-position: center !important; }
+  .page-id-70 .et_pb_text_24, .page-id-70 .et_pb_text_24 * { font-size: clamp(40px, 12vw, 72px) !important; line-height: 1.05 !important; overflow-wrap: break-word; }
+}
+/* Contact: the phone card was removed, leaving Email and Address at opposite edges. */
+.page-id-84 .et_pb_row_7 .et_pb_column_9 { display: none !important; }
+@media (min-width: 981px) {
+  .page-id-84 .et_pb_row_7 { display: flex !important; justify-content: center; gap: 6%; }
+  .page-id-84 .et_pb_row_7 > .et_pb_column { margin-right: 0 !important; }
+}
+/* Join "About Our Program": dark grey text on navy. */
+.page-id-76 .et_pb_text_4, .page-id-76 .et_pb_text_4 p, .page-id-76 .et_pb_heading_9 * { color: #e8eef4 !important; }
+/* Request FAQ: closed questions were mid-grey on light grey. */
+.page-id-78 .et_pb_toggle_close .et_pb_toggle_title { color: #1b2a41 !important; }
+/* FAQ: grey placeholder background framed the intro on phones. */
+.page-id-82 .et_pb_section_3 { background-image: none !important; }
+/* Footer credit: keep each link on one line. */
+#footer-info a { white-space: nowrap; }
+/* Home "Our Initiatives": the fourth column used a different font and size from the other three. */
+.page-id-70 .et_pb_text_35, .page-id-70 .et_pb_text_35 * { font-family: freesans, Helvetica, Arial, Lucida, sans-serif !important; font-size: 16px !important; line-height: 24px !important; }
+.page-id-70 .et_pb_text_28 *, .page-id-70 .et_pb_text_30 *, .page-id-70 .et_pb_text_32 *, .page-id-70 .et_pb_text_34 * { text-align: left !important; }
