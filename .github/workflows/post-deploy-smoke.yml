@@ -2,7 +2,7 @@ name: Post-Deploy Smoke Test
 
 on:
   workflow_run:
-    workflows: ['Deploy to GitHub Pages']
+    workflows: ['Deploy to GitHub Pages', 'Deploy static content to Pages']
     types: [completed]
     branches: [main]
   # Daily uptime pass: same deep checks between deploys, so platform-level
