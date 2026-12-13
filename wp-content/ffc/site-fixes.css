@@ -202,3 +202,17 @@ span[style*="Coolvetica"] { font-family: inherit !important; }
 /* Home "Our Initiatives": the fourth column used a different font and size from the other three. */
 .page-id-70 .et_pb_text_35, .page-id-70 .et_pb_text_35 * { font-family: freesans, Helvetica, Arial, Lucida, sans-serif !important; font-size: 16px !important; line-height: 24px !important; }
 .page-id-70 .et_pb_text_28 *, .page-id-70 .et_pb_text_30 *, .page-id-70 .et_pb_text_32 *, .page-id-70 .et_pb_text_34 * { text-align: left !important; }
+/* Review 4 (2026-12-13): contrast (WCAG AA) and the home newsletter form. */
+/* Current page in the menu: Divi's light blue was 2.7:1 on white. */
+#top-menu li.current-menu-item > a, #top-menu li.current_page_item > a { color: #1a6aa3 !important; }
+/* Home "Our Resources" email link: dark blue on navy (2.1:1). */
+.page-id-70 .et_pb_text_36 a { color: #a8d4ef !important; }
+/* Mint-green buttons and labels were 1.7-2.4:1. Same green family, darker. */
+.page-id-80 .et_pb_button_5, .page-id-82 .et_pb_button_4 { background-color: #1e7a52 !important; border-color: #1e7a52 !important; color: #fff !important; }
+body.page-id-82 #page-container .et_pb_section .et_pb_button_5, body.page-id-82 #page-container .et_pb_button_5:hover { color: #1e7a52 !important; }
+.page-id-82 .et_pb_toggle_open .et_pb_toggle_title, .page-id-74 .et_pb_heading_6 .et_pb_module_header { color: #1a6b48 !important; }
+.page-id-84 .et_pb_contact button, .page-id-84 .et_pb_newsletter_description button, .page-id-84 form.ffc-mailto-form button { background-color: #2e7d32 !important; border-color: #2e7d32 !important; }
+/* Home counter "2500+": lime on light grey (1.6:1). */
+.page-id-70 .et_pb_number_counter_3 .percent, .page-id-70 .et_pb_number_counter_3 .percent * { color: #5a7312 !important; }
+/* Home newsletter: the form sat left under a centered heading. */
+.wpforms-container > form.ffc-mailto-form[data-subject="Newsletter sign-up"], .page-id-70 .wpforms-container > form.ffc-mailto-form[data-subject="Website contact form"] { margin-left: auto !important; margin-right: auto !important; }
