@@ -1,1 +1,165 @@
 /* Droplets of Love static site: layout fixes for the WordPress/Divi copy. */
+
+/* 1. Keep the footer at the bottom of short pages (terms, checkout, donation
+      pages) instead of leaving a white band under it. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body > #page-container {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+#page-container > #et-main-area {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+#et-main-area > #main-footer {
+  margin-top: auto;
+}
+
+/* 2. Header logo (the copy lost the <img>; site-fixes.js puts it back). */
+#main-header .logo_container img.ffc-logo {
+  width: auto;
+}
+
+/* 3. Default-template pages (terms, donation pages, campaign list) carried the
+      stock WordPress sidebar ("Hello world!", "A WordPress Commenter").
+      Hide it and let the content use the full width. */
+#main-content #sidebar {
+  display: none;
+}
+#main-content #left-area {
+  width: 100%;
+  float: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+#main-content .container:before {
+  display: none;
+}
+
+/* 4. Divi layout placeholders (the grey "800x600" boxes and the mountain
+      icon) were never replaced with real photos. Hide them rather than show
+      empty grey blocks. site-fixes.js does the same for browsers without :has(). */
+.et_pb_image:has(> .et_pb_image_wrap > img[src^="data:image/"]),
+.et_pb_image.ffc-placeholder,
+#main-content .et_pb_column.ffc-empty-column {
+  display: none !important;
+}
+
+/* 5. Divi 5 flex rows lost their preset CSS, so on tablet/phone their columns
+      stayed side by side and got squeezed to ~140px. Stack them like Divi's
+      classic rows do below 981px. */
+@media (max-width: 980px) {
+  #main-content .et_flex_row {
+    flex-wrap: wrap;
+  }
+  #main-content .et_flex_row > .et_flex_column {
+    width: 100% !important;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+  /* box-shadow tricks used to paint a background past the row edge make the
+     page scroll sideways once the columns stack. */
+  #main-content .et_flex_row,
+  #main-content .et_flex_row > .et_flex_column {
+    box-shadow: none !important;
+  }
+}
+
+/* 6. Nothing should make the page scroll sideways on a phone. */
+html,
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+#main-content img,
+#main-content iframe,
+#main-content video {
+  max-width: 100%;
+}
+
+/* 7. Long words in big display headings wrap instead of being cut. */
+#main-content h1,
+#main-content h2,
+#main-content h3 {
+  overflow-wrap: break-word;
+}
+
+/* 8. Fallback panel shown where a GiveWP widget needed the old WordPress
+      backend (receipt, campaign grid, embedded form). */
+.ffc-fallback {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 32px 28px;
+  border: 1px solid #e2e2e2;
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+}
+.ffc-fallback h2 {
+  margin-bottom: 12px;
+  padding-bottom: 0;
+}
+.ffc-fallback p {
+  padding-bottom: 16px;
+}
+.ffc-fallback .ffc-fallback-button {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 4px;
+  background: #22577a;
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+#et-main-area > .ffc-fallback {
+  width: 90%;
+}
+
+/* 9. Tablet/phone: offsets that position things on the desktop grid push
+      them off-screen or under the header on a narrow screen. */
+@media (max-width: 980px) {
+  /* e.g. the home "Our Mission" heart: translateX(-130px) on desktop. */
+  #main-content .et_pb_module.et_pb_image {
+    transform: none !important;
+  }
+  /* e.g. the home hero row: margin-top -78px pulled "gotitas de amor"
+     up under the header. */
+  #main-content .et_pb_section:first-child > .et_pb_row:first-of-type {
+    margin-top: 0 !important;
+  }
+}
+
+/* 10. Contact page: the Email / Phone / Address blurbs are designed to sit
+       on the white strip under the hero. Stacked on a phone they land on the
+       dark photo, so give them a white card there. */
+@media (max-width: 980px) {
+  .page-id-84 .et_pb_section_3 .et_pb_row_6 {
+    box-sizing: border-box;
+    padding: 24px 20px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* 11. The form hint added by mailto-forms.js on a dark panel. */
+.ffc-mailto-note.ffc-on-dark,
+.ffc-mailto-note.ffc-on-dark a {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+.ffc-mailto-note.ffc-on-dark a {
+  text-decoration: underline;
+}
