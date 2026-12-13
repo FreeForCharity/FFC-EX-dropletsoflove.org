@@ -5,6 +5,9 @@ on:
   # Runs on pushes targeting the default branch
   push:
     branches: ['main']
+  # Lets a failed deploy be re-run as a fresh run (a re-run of the same run
+  # finds two github-pages artifacts and fails).
+  workflow_dispatch:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
