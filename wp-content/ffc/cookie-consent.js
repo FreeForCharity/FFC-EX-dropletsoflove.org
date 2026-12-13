@@ -124,8 +124,8 @@
     var p = el('p');
     p.appendChild(
       document.createTextNode(
-        'We use only the cookies this site needs to work. Embedded YouTube videos can set ' +
-          'cookies from YouTube, so they load only if you accept. Read our '
+        'We use only the cookies this site needs to work. Embedded content from other ' +
+          'sites, such as videos, loads only if you accept. Read our '
       )
     );
     p.appendChild(el('a', { href: sitePath('cookie-policy/index.html') }, 'Cookie Policy'));
