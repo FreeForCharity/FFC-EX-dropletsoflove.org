@@ -316,7 +316,8 @@ jobs:
               return {
                 tag: el.tagName.toLowerCase(),
                 text: (el.innerText || '').slice(0, 4000),
-                hrefs: Array.from(el.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || ''),
+                // Resolved URLs, so relative links (static copies use privacy-policy/index.html) count too.
+                hrefs: Array.from(el.querySelectorAll('a[href]')).map(a => a.href || a.getAttribute('href') || ''),
               };
             }).catch(() => null);
 
