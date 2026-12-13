@@ -30,10 +30,12 @@
       lines.push(labelFor(form, f) + ': ' + value);
     }
 
-    var to = form.getAttribute('data-to');
+    var to = form.getAttribute('data-to') || '';
+    // Only a plain address may reach the mailto: URL (no scheme, query or markup).
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(to)) return;
     var subject = form.getAttribute('data-subject') || 'Website form';
     var href =
-      'mailto:' + to +
+      'mailto:' + encodeURIComponent(to).replace('%40', '@') +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Sent from the form at ' + location.href + ')');
 
